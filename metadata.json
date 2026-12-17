@@ -1,0 +1,8 @@
+{
+  "name": "Remix AreaCreators",
+  "description": "Discover local content creators, vloggers, and funny reel makers in your area with direct channel and social media links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "Creator": {
+      "title": "Creator",
+      "description": "A local content creator, vlogger, or funny reel maker listed in an area directory with direct channel and social media links.",
+      "type": "object",
+      "properties": {
+        "submittedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who listed this creator profile."
+        },
+        "submittedByName": {
+          "type": "string",
+          "description": "Display name of the submitter."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Directory visibility flag."
+        },
+        "name": {
+          "type": "string",
+          "description": "Creator or channel display name."
+        },
+        "handle": {
+          "type": "string",
+          "description": "Primary social media handle (e.g., @localvlogger)."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "VLOGGER",
+            "FUNNY_REELS",
+            "COMEDY_SKITS",
+            "FOOD_TRAVEL",
+            "TECH_GAMING",
+            "MUSIC_DANCE",
+            "LIFESTYLE"
+          ],
+          "description": "Primary content niche."
+        },
+        "area": {
+          "type": "string",
+          "description": "Neighborhood, locality, sector, or town name."
+        },
+        "city": {
+          "type": "string",
+          "description": "City or district name."
+        },
+        "state": {
+          "type": "string",
+          "description": "State or region name."
+        },
+        "pincode": {
+          "type": "string",
+          "description": "Postal or PIN code."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short summary of the creator's videos, reels, or vlogs."
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "description": "Direct HTTPS link to YouTube channel."
+        },
+        "instagramUrl": {
+          "type": "string",
+          "description": "Direct HTTPS link to Instagram profile or reels."
+        },
+        "facebookUrl": {
+          "type": "string",
+          "description": "Direct HTTPS link to Facebook page or reels."
+        },
+        "xUrl": {
+          "type": "string",
+          "description": "Direct HTTPS link to X (Twitter) profile."
+        },
+        "otherUrl": {
+          "type": "string",
+          "description": "Optional additional HTTPS profile or portfolio link."
+        },
+        "searchKeywords": {
+          "type": "array",
+          "description": "Bounded list of lowercase location and creator search tokens."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "submittedBy",
+        "submittedByName",
+        "visibility",
+        "name",
+        "category",
+        "area",
+        "city",
+        "searchKeywords",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedCreator": {
+      "title": "SavedCreator",
+      "description": "A bookmarked creator saved by a signed-in user for quick access.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "description": "Document ID of the bookmarked creator in /creators."
+        },
+        "creatorName": {
+          "type": "string",
+          "description": "Snapshot of the creator's name."
+        },
+        "area": {
+          "type": "string",
+          "description": "Snapshot of the creator's area."
+        },
+        "city": {
+          "type": "string",
+          "description": "Snapshot of the creator's city."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "VLOGGER",
+            "FUNNY_REELS",
+            "COMEDY_SKITS",
+            "FOOD_TRAVEL",
+            "TECH_GAMING",
+            "MUSIC_DANCE",
+            "LIFESTYLE"
+          ],
+          "description": "Snapshot of the creator's content category."
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "creatorId",
+        "creatorName",
+        "area",
+        "city",
+        "category",
+        "savedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/creators/{creatorId}": {
+      "schema": {
+        "$ref": "#/entities/Creator"
+      },
+      "description": "Public directory of local creators, vloggers, and funny reel makers searchable by area and city."
+    },
+    "/users/{userId}/saved_creators/{creatorId}": {
+      "schema": {
+        "$ref": "#/entities/SavedCreator"
+      },
+      "description": "User-private bookmarks of favorite local creators."
+    }
+  }
+}

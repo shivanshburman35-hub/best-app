@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">AreaCreators</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_hero_desc">Local vloggers and funny reel makers in a neighborhood street</string>
+    <string name="auth_badge">Local Creator Directory</string>
+    <string name="auth_headline">Find Creators in Your Area</string>
+    <string name="auth_subheadline">Enter your locality, city, or PIN code to discover local vloggers, funny reel makers, and their channel links instantly.</string>
+    <string name="auth_feat_1_title">Search by Area or GPS</string>
+    <string name="auth_feat_1_desc">Look up creators by neighborhood, city, or one-tap area detection.</string>
+    <string name="auth_feat_2_title">Vloggers &amp; Reel Makers</string>
+    <string name="auth_feat_2_desc">Filter comedy skits, funny reels, food vlogs, tech, music, and more.</string>
+    <string name="auth_feat_3_title">Direct Channel &amp; Social Links</string>
+    <string name="auth_feat_3_desc">Open YouTube, Instagram, Facebook, and X profiles in one tap.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="auth_checking">Checking sign-in…</string>
+    <string name="auth_signing_in">Signing in…</string>
+
+    <!-- Navigation -->
+    <string name="nav_discover">Discover</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_my_listings">My Listings</string>
+    <string name="action_add_creator">List Creator</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="cd_sign_out">Sign out of account</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_clear_search">Clear location search</string>
+    <string name="cd_bookmark">Bookmark creator</string>
+    <string name="cd_remove_bookmark">Remove bookmark</string>
+
+    <!-- Discover -->
+    <string name="discover_subtitle">Enter area, city, or PIN code</string>
+    <string name="search_area_hint">Area, city, pincode, or creator name…</string>
+    <string name="use_my_area">Detect</string>
+    <string name="detecting_area">Locating…</string>
+    <string name="all_categories">All</string>
+    <string name="popular_areas_label">Active areas</string>
+    <string name="creators_found_count">%1$d creators found</string>
+    <string name="empty_area_image_desc">Illustration of searching a neighborhood map for creators</string>
+    <string name="empty_area_title_with_query">No creators listed in “%1$s” yet</string>
+    <string name="empty_area_title_default">No creators listed yet</string>
+    <string name="empty_area_subtitle">Know a vlogger, funny reel maker, or local artist in this area? Add their profile and channel links for everyone to discover.</string>
+    <string name="be_first_add_cta">List a Creator Here</string>
+
+    <!-- Detail & Links -->
+    <string name="channel_links_heading">Channels &amp; Social Profiles</string>
+    <string name="open_link">Open</string>
+    <string name="copy_link">Copy</string>
+    <string name="share_creator">Share Profile</string>
+    <string name="edit_creator">Edit</string>
+    <string name="delete_creator">Delete</string>
+    <string name="delete_confirm_title">Remove creator listing?</string>
+    <string name="delete_confirm_body">This will permanently remove %1$s from the public area directory.</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm_delete">Remove</string>
+    <string name="link_copied">Link copied to clipboard</string>
+    <string name="no_browser_error">No app found to open this link.</string>
+
+    <!-- Form -->
+    <string name="form_title_add">List a Local Creator</string>
+    <string name="form_title_edit">Edit Creator Profile</string>
+    <string name="form_privacy_note">Share only public creator names, locality, and public channel/social links.</string>
+    <string name="label_creator_name">Creator / Channel Name *</string>
+    <string name="hint_creator_name">e.g. Gully Comedy Rahul</string>
+    <string name="label_handle">Primary Handle (optional)</string>
+    <string name="hint_handle">e.g. @gullycomedy</string>
+    <string name="label_category">Creator Type *</string>
+    <string name="label_area">Area / Locality / Sector *</string>
+    <string name="hint_area">e.g. Indiranagar, Andheri West, Gomti Nagar</string>
+    <string name="label_city">City / District *</string>
+    <string name="hint_city">e.g. Bengaluru, Mumbai, Lucknow</string>
+    <string name="label_state">State (optional)</string>
+    <string name="hint_state">e.g. Karnataka</string>
+    <string name="label_pincode">PIN / Postal Code (optional)</string>
+    <string name="hint_pincode">e.g. 560038</string>
+    <string name="label_bio">What do they create? (optional)</string>
+    <string name="hint_bio">Daily street vlogs, funny local reels, food spots…</string>
+    <string name="links_section_title">Channel &amp; Social Links (at least 1 required) *</string>
+    <string name="links_section_helper">Paste a full link or just type a handle like @yourchannel.</string>
+    <string name="label_youtube">YouTube Channel / Shorts</string>
+    <string name="label_instagram">Instagram Reels / Profile</string>
+    <string name="label_facebook">Facebook Page / Reels</string>
+    <string name="label_x">X (Twitter)</string>
+    <string name="label_other">Website / Other Link</string>
+    <string name="save_creator_cta">Publish to Area Directory</string>
+    <string name="update_creator_cta">Save Changes</string>
+
+    <!-- Saved & My Listings -->
+    <string name="saved_empty_title">No saved creators yet</string>
+    <string name="saved_empty_subtitle">Bookmark your favorite vloggers and reel makers while exploring areas for one-tap access here.</string>
+    <string name="my_listings_empty_title">You haven’t listed a creator yet</string>
+    <string name="my_listings_empty_subtitle">Add yourself or your favorite local creator so people in your area can find their channel and social profiles.</string>
+    <string name="retry">Retry</string>
+    <string name="location_permission_denied">Location permission denied. You can still type any area or city above.</string>
+</resources>

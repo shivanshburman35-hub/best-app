@@ -1,0 +1,218 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidCategory(cat) {
+      return cat in [
+        'VLOGGER',
+        'FUNNY_REELS',
+        'COMEDY_SKITS',
+        'FOOD_TRAVEL',
+        'TECH_GAMING',
+        'MUSIC_DANCE',
+        'LIFESTYLE'
+      ];
+    }
+
+    function isValidOptionalText(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidOptionalUrl(data, key) {
+      return !(key in data) ||
+        (data[key] is string &&
+         data[key].size() <= 300 &&
+         (data[key] == '' || data[key].matches('^https://.*')));
+    }
+
+    function hasAtLeastOneSocialLink(data) {
+      return ('youtubeUrl' in data && data.youtubeUrl is string && data.youtubeUrl.size() > 8) ||
+             ('instagramUrl' in data && data.instagramUrl is string && data.instagramUrl.size() > 8) ||
+             ('facebookUrl' in data && data.facebookUrl is string && data.facebookUrl.size() > 8) ||
+             ('xUrl' in data && data.xUrl is string && data.xUrl.size() > 8) ||
+             ('otherUrl' in data && data.otherUrl is string && data.otherUrl.size() > 8);
+    }
+
+    function isValidCreator(data) {
+      return data.submittedBy is string && data.submittedBy.size() >= 1 && data.submittedBy.size() <= 128 &&
+             data.submittedByName is string && data.submittedByName.size() <= 80 &&
+             data.visibility == 'public' &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+             data.category is string && isValidCategory(data.category) &&
+             data.area is string && data.area.size() >= 2 && data.area.size() <= 80 &&
+             data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+             isValidOptionalText(data, 'handle', 60) &&
+             isValidOptionalText(data, 'state', 60) &&
+             isValidOptionalText(data, 'pincode', 15) &&
+             isValidOptionalText(data, 'bio', 240) &&
+             isValidOptionalUrl(data, 'youtubeUrl') &&
+             isValidOptionalUrl(data, 'instagramUrl') &&
+             isValidOptionalUrl(data, 'facebookUrl') &&
+             isValidOptionalUrl(data, 'xUrl') &&
+             isValidOptionalUrl(data, 'otherUrl') &&
+             hasAtLeastOneSocialLink(data) &&
+             data.searchKeywords is list &&
+             data.searchKeywords.size() >= 1 &&
+             data.searchKeywords.size() <= 25 &&
+             data.searchKeywords[0] is string &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSavedCreator(data) {
+      return data.creatorId is string && isValidId(data.creatorId) &&
+             data.creatorName is string && data.creatorName.size() >= 2 && data.creatorName.size() <= 80 &&
+             data.area is string && data.area.size() >= 2 && data.area.size() <= 80 &&
+             data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+             data.category is string && isValidCategory(data.category) &&
+             data.savedAt is timestamp && data.savedAt <= request.time;
+    }
+
+    match /creators/{creatorId} {
+      allow get: if isSignedIn() &&
+                    isValidId(creatorId) &&
+                    (existing().visibility == 'public' || existing().submittedBy == request.auth.uid);
+
+      allow list: if isSignedIn() &&
+                     (resource.data.visibility == 'public' || resource.data.submittedBy == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(creatorId) &&
+                       incoming().submittedBy == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'submittedBy',
+                         'submittedByName',
+                         'visibility',
+                         'name',
+                         'category',
+                         'area',
+                         'city',
+                         'searchKeywords',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'submittedBy',
+                         'submittedByName',
+                         'visibility',
+                         'name',
+                         'handle',
+                         'category',
+                         'area',
+                         'city',
+                         'state',
+                         'pincode',
+                         'bio',
+                         'youtubeUrl',
+                         'instagramUrl',
+                         'facebookUrl',
+                         'xUrl',
+                         'otherUrl',
+                         'searchKeywords',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidCreator(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(creatorId) &&
+                       isValidCreator(incoming()) &&
+                       existing().submittedBy == request.auth.uid &&
+                       incoming().submittedBy == existing().submittedBy &&
+                       incoming().visibility == existing().visibility &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name',
+                         'handle',
+                         'category',
+                         'area',
+                         'city',
+                         'state',
+                         'pincode',
+                         'bio',
+                         'youtubeUrl',
+                         'instagramUrl',
+                         'facebookUrl',
+                         'xUrl',
+                         'otherUrl',
+                         'searchKeywords',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() &&
+                       isValidId(creatorId) &&
+                       existing().submittedBy == request.auth.uid;
+    }
+
+    match /users/{userId}/saved_creators/{creatorId} {
+      allow get: if isSignedIn() &&
+                    request.auth.uid == userId &&
+                    isValidId(creatorId);
+
+      allow list: if isSignedIn() &&
+                     request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(creatorId) &&
+                       incoming().creatorId == creatorId &&
+                       incoming().keys().hasAll([
+                         'creatorId',
+                         'creatorName',
+                         'area',
+                         'city',
+                         'category',
+                         'savedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'creatorId',
+                         'creatorName',
+                         'area',
+                         'city',
+                         'category',
+                         'savedAt'
+                       ]) &&
+                       isValidSavedCreator(incoming()) &&
+                       exists(/databases/$(database)/documents/creators/$(creatorId));
+
+      allow update: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(creatorId) &&
+                       isValidSavedCreator(incoming()) &&
+                       incoming().creatorId == existing().creatorId &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'creatorName',
+                         'area',
+                         'city',
+                         'category',
+                         'savedAt'
+                       ]);
+
+      allow delete: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(creatorId);
+    }
+  }
+}
